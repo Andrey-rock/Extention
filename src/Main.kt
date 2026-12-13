@@ -6,6 +6,12 @@ fun main() {
 
     val pr = {n: Int -> println("Результат вычисления: $n")}
     3.myPow2(3, pr)
+
+    println()
+
+    3.displayTypeInfo()
+    "a".displayTypeInfo()
+    true.displayTypeInfo()
 }
 
 fun Int.myPow(pow: Int): Int {
@@ -18,4 +24,20 @@ fun Int.myPow2(pow: Int, l: (Int) -> Unit) {
     var res = 1
     repeat(pow) { res *= this }
     l(res)
+}
+
+fun <T> T.displayTypeInfo() {
+    when (this) {
+        is String -> {
+            println("это String")
+        }
+
+        is Int -> {
+            println("это Int")
+        }
+
+        else -> {
+            println("тип у $this неизвестен")
+        }
+    }
 }
