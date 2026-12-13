@@ -12,6 +12,11 @@ fun main() {
     3.displayTypeInfo()
     "a".displayTypeInfo()
     true.displayTypeInfo()
+
+    println()
+
+    DataType.DoubleType(1.4).displayTypeInfo()
+    DataType.UnitType().displayTypeInfo()
 }
 
 fun Int.myPow(pow: Int): Int {
@@ -35,6 +40,12 @@ fun <T> T.displayTypeInfo() {
         is Int -> {
             println("это Int")
         }
+
+        is DataType.DoubleType ->
+            println("это DoubleType со значением ${this.value}")
+
+        is DataType.UnitType ->
+            println("это Unit")
 
         else -> {
             println("тип у $this неизвестен")
